@@ -6,20 +6,27 @@ At each milestone, copy the observed results under **Checkpoint**, then answer t
 
 ### Checkpoint 1 · Evidence
 
-- GitHub repository URL:
-- Expected model version:
-- Three class labels:
-- First pushed commit SHA:
+- GitHub repository URL: https://github.com/Lo-13/AI53_Phase2_Lab.git
+- Expected model version: `phase1-reference-v1` 
+- Three class labels: `angular_leaf_spot`, `bean_rust`, `healthy` 
 
-### Question 1 · Explanation
+- First pushed commit SHA: faa29f657fd68b1371bb3ff0172f124a00883c77
 
-Answer:
+
+### Question 1 · Explanation (What does the model version identify? What does the Git SHA you just recorded identify?)
+
+Answer: The model version identify which model is train and the git SHA give acces to a save to a certain time of the code.
 
 ## Milestone 2 · Serve predictions with FastAPI
 
 ### Checkpoint 2 · Evidence
 
-- Final API test count after TODO 1:
+- Final API test count after TODO 1: {
+  "label": "angular_leaf_spot",
+  "confidence": 0.5016346573829651,
+  "model_version": "phase1-reference-v1"
+}
+
 - Browser prediction JSON for `data/current/leaf-01.jpg` (`UNAVAILABLE` and the error shown if the page gives no prediction):
 
 ### Question 2 · Explanation
