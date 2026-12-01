@@ -32,42 +32,51 @@ Answer: The model version identify which model is train and the git SHA give acc
 ### Question 2 · Explanation
 
 Answer:
+- `/health` returns the current status of the application
+- `/ready` the model was loaded successfully
 
 ## Milestone 3 · Run tests and build in GitHub Actions
 
 ### Checkpoint 3 · Evidence
 
-- Local branch:
-- Local commit SHA:
-- Local API test count:
-- Actions run source (`main`, `PULL REQUEST` or `UNAVAILABLE`):
-- Actions run URL:
-- `tests` job status:
-- `docker-build` job status:
-- Container smoke result or first failed CI step:
+- Local branch: main
+- Local commit SHA: b36d512716ecbbcef4bb4c8b7cf41ea9be48844a
+- Local API test count: 7 passed in 1.42s
+- Actions run source (`main`, `PULL REQUEST` or `UNAVAILABLE`): main
+- Actions run URL: https://github.com/Lo-13/AI53_Phase2_Lab/actions/runs/46650646943
+- `tests` job status: PASS
+- `docker-build` job status: PASS 
+- Container smoke result or first failed CI step: PASS GET /ready (model_version=phase1-reference-v1)
+PASS GET /health
+PASS POST /predict (label=angular_leaf_spot, model_version=phase1-reference-v1)
+{
+  "label": "angular_leaf_spot",
+  "confidence": 0.5016347169876099,
+  "model_version": "phase1-reference-v1"
+}
 
 For the two job statuses, use `PASS`, `FAIL`, `PENDING`, `SKIPPED`, `CANCELLED` or `UNAVAILABLE`. Use `SKIPPED` when Actions shows that a job was skipped. Use `UNAVAILABLE` for missing CI evidence.
 
 ### Question 3 · Explanation
 
-Answer:
+Answer: all the tests need to be done before we merge
 
 ## Milestone 4 · Verify a staging release
 
 ### Checkpoint 4 · Evidence
 
-- Mode (`RENDER` or `LOCAL`):
-- Target URL:
-- Tested commit SHA:
-- Expected model version from Checkpoint 1:
+- Mode (`RENDER` or `LOCAL`): LOCAL
+- Target URL: http://127.0.0.1:8000
+- Tested commit SHA: b36d512716ecbbcef4bb4c8b7cf41ea9be48844a
+- Expected model version from Checkpoint 1: phase1-reference-v1
 - Observed model version from `/ready` (`UNAVAILABLE` if it returned none):
-- Smoke check result (`PASS` or `FAIL`):
+- Smoke check result (`PASS` or `FAIL`): PASS
 - First error, if any:
-- Earlier Render attempt, if switching to local (URL if available and reason for switching):
+- Earlier Render attempt, if switching to local (URL if available and reason for switching): I don't find the Render so i didn't make it 
 
 ### Question 4 · Explanation
 
-Answer:
+Answer: /health 200 = service running and with an unexpeted model the test is useless so we can not make this running, we can not trust the answer
 
 ## Milestone 5 · Compare input distributions
 
