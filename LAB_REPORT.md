@@ -86,11 +86,14 @@ Fill each row from its own `summary.json`. Use the file from the CURRENT report 
 
 | Batch | Reference mean (`reference_mean`) | Batch mean (`current_mean`) | Method | Score | Threshold | Result (`DRIFT` or `NO DRIFT`) |
 | --- | --- | --- | --- | --- | --- | --- |
-| `CURRENT` | | | | | | |
-| `SHIFTED` | | | | | | |
+| `CURRENT` | 0.4724440528104574| 0.47574189751633994| K-S p_value| 0.8079631540901643| 0.05| NO DRIFT|
+| `SHIFTED` | 0.4724440528104574| 0.16466240836601304| K-S p_value| 1.6911233892144742e-17| 0.05| DRIFT|
 
-- Final full test count:
 
-### Question 5 · Explanation
+- Final full test count:9 passed, 10 warnings in 8.09s
 
-Answer:
+### Question 5 · Explanation (Use the p-values and threshold to explain both drift results. What real change could cause the brightness shift? Why are labels needed to check accuracy?)
+
+Answer: in CURRENT the value is above the threshold (0.8>0.05) so there is not DRIFT but for the SHIFTED the value is under so there is a DRIFT (1.67e-17<0.05)  
+The actual light (time of the journey) where the photo is taken (interior, exterior) the meteo or also because of the camera
+Labels are needed because the accuracy only show if the picture change not if it is correct
